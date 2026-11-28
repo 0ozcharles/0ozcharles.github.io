@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhaoxu Zheng — Benchmarks and evaluation for LLM agents</title>
+  <meta name="description" content="Zhaoxu Zheng is a master's student in computer science at UC San Diego and a student researcher in Q-Lab, building benchmarks and diagnostics for LLM agents.">
+  <meta property="og:title" content="Zhaoxu Zheng">
+  <meta property="og:description" content="I build benchmarks that show where LLM agents break.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://0ozcharles.github.io/">
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1917'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f6f3ec'%3EZ%3C/text%3E%3C/svg%3E">
+
+  <!-- Apply the saved theme before first paint -->
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wrap">
+      <a class="mark" href="#top">Zhaoxu Zheng</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">M.S. Computer Science · UC San Diego</p>
+        <h1>I build benchmarks that show where LLM agents <em>break</em>.</h1>
+        <p class="lede">
+          I’m <strong>Zhaoxu Zheng</strong>, a master’s student in computer science at UC San Diego and a
+          student researcher in Q-Lab, advised by Prof. Lianhui Qin. I work on evaluating LLM agents:
+          coding agents that edit 3D scenes, embodied agents that have to act safely in real time, and
+          pairs of agents that share a task but want different things.
+        </p>
+        <ul class="cta">
+          <li><a class="btn" href="#research">Read the research <span aria-hidden="true">↓</span></a></li>
+          <li><a class="txt-link" href="https://github.com/0ozcharles" rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a class="txt-link" href="https://www.linkedin.com/in/zhaoxu-zheng-672510369/" rel="me">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a class="txt-link" href="mailto:0zcharles318@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+
+      <figure class="fig" aria-labelledby="fig1-title">
+        <figcaption>
+          <span class="fig-no">Fig. 1 · Code4Scene</span>
+          <strong class="fig-title" id="fig1-title">Eight atomic edits, one spatial-reasoning test</strong>
+          <span class="fig-sub">Each case corrupts an Unreal Engine 5 scene with compositions of these operations. The agent gets reference images and no textual hints, and has to recover the scene.</span>
+        </figcaption>
+
+        <ul class="ops">
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(28 11)"/>
+              <path class="op" d="M9 38h29m-5-4 5 4-5 4"/>
+            </svg>
+            <span>translation</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/>
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="rotate(90 21 25) translate(11 15) scale(1.25)"/>
+              <path class="op" d="M31.3 12.7A16 16 0 0 1 35.5 31.8M39.8 29.3 35.5 31.8 34.6 26.9"/>
+            </svg>
+            <span>rotation</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.75)"/>
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 26) scale(.75)"/>
+              <path class="op" d="M34 12 24 22m0-6v6h6"/>
+            </svg>
+            <span>scaling</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 16)"/>
+              <path class="op" d="M24 8v32" stroke-dasharray="3 3"/>
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(44 16) scale(-1 1)"/>
+            </svg>
+            <span>reflection</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.1)"/>
+              <path class="so sep" d="M0 0h8v8h8v8H0z" transform="translate(22 21) scale(1.1)"/>
+            </svg>
+            <span>duplication</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/>
+              <path class="op" d="M17 17l14 14M31 17 17 31"/>
+            </svg>
+            <span>removal</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(9 17) scale(1.375)"/>
+              <path class="op" d="M37 6v12M31 12h12"/>
+            </svg>
+            <span>insertion</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
+              <circle class="so" cx="36" cy="19" r="8"/>
+              <path class="op" d="M9 38h29m-5-4 5 4-5 4"/>
+            </svg>
+            <span>replacement</span>
+          </li>
+        </ul>
+
+        <p class="fig-key" aria-hidden="true"><i class="k-gh"></i>before<i class="k-so"></i>after</p>
+        <p class="fig-src">Composed into five task families and 80 cases across 10 UE5 environments. <a href="https://arxiv.org/abs/2609.36777">arXiv:2609.36777</a></p>
+      </figure>
+    </section>
+
+    <!-- ============================ RESEARCH ============================ -->
+    <section class="sec" id="research">
+      <header class="sec-head">
+        <span class="no">§ 1</span>
+        <h2>Research</h2>
+      </header>
+      <div class="sec-body">
+        <p class="sec-intro">
+          Since July 2026 I have been a student researcher in <b>Q-Lab</b> at UC San Diego, advised by
+          <b>Prof. Lianhui Qin</b>. Both papers below are submitted to ICLR 2027.
+        </p>
+
+        <article class="paper">
+          <p class="meta">2026 · arXiv:2609.36777 · Submitted to ICLR 2027</p>
+          <h3>Code4Scene: Benchmarking Coding Agents for Constructing and Editing 3D Scenes</h3>
+          <p class="byline">Xiaokang Ye, Siddhant Hitesh Mantri, Zimeng Chen, Edward Zhang, <b>Zhaoxu Zheng</b>, Yuanheng Li, Yizhao Chen, Tianyang Huang, Lianhui Qin</p>
+          <figure class="shot">
+            <a href="assets/code4scene-overview.png">
+              <img src="assets/code4scene-overview.png" width="1920" height="858" loading="lazy" decoding="async"
+                   alt="Diagram of the two Code4Scene settings. In Text-to-Scene, a coding agent turns a text prompt and an empty scene into a constructed scene. In Image-to-Scene, it edits an existing scene to match a reference image. Beside it, a chart of overall score against cost per case for the evaluated agents.">
+            </a>
+            <figcaption>From the paper. Left: the two settings, construction from text and editing from a reference image. Right: overall score against cost per case.</figcaption>
+          </figure>
+          <p>
+            Coding agents can now write code that builds 3D environments, but a convincing render can
+            hide wrong spatial relations and unintended changes. Code4Scene scores the Unreal Engine
+            scene itself: construction from a language specification, and editing, where the agent has
+            to recover a target scene from reference images while leaving everything else alone.
+          </p>
+          <dl class="stats">
+            <div><dt>Unreal Engine cases</dt><dd>170</dd></div>
+            <div><dt>coding-agent systems</dt><dd>14</dd></div>
+            <div><dt>best Repair F1</dt><dd>0.562</dd></div>
+            <div><dt>of full recoveries still change something else</dt><dd>34.2%</dd></div>
+          </dl>
+          <p class="mine">
+            <span class="mine-label">My part</span>
+            Defined the eight atomic scene-editing operations and composed them into tasks across five
+            families. Designed 80 cases over 10 UE5 environments at three difficulty tiers, and ran
+            eight model configurations to produce the scenes that were scored.
+          </p>
+          <p class="links">
+            <a class="arrow-link" href="https://arxiv.org/abs/2609.36777">Paper on arXiv <span aria-hidden="true">→</span></a>
+            <a class="arrow-link" href="https://simworld.org/code4scene">Project page <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+
+        <article class="paper">
+          <p class="meta">2026 · arXiv:2610.09294 · Submitted to ICLR 2027</p>
+          <h3>RT-Safe: Benchmarking Agent Safety in Real-Time Embodied Environment</h3>
+          <p class="byline">Tianruo Rose Xu, Jiawei Ren, Yichi Yang, <b>Zhaoxu Zheng</b>, Lianhui Qin</p>
+          <figure class="shot shot-photo">
+            <a href="assets/rt-safe-environment.jpg">
+              <img src="assets/rt-safe-environment.jpg" width="1800" height="1012" loading="lazy" decoding="async"
+                   alt="Annotated street scene from the RT-Safe benchmark. A humanoid agent has to reach a goal across the road while moving pedestrians, a robot dog, a vehicle, static obstacles, oil and water hazards, a pedestrian signal and a marked crossing create possible collisions and traffic-rule violations.">
+            </a>
+            <figcaption>From the paper. The agent has to reach the goal while pedestrians, vehicles, hazards and traffic signals keep changing around it.</figcaption>
+          </figure>
+          <p>
+            The world keeps moving while an agent thinks. RT-Safe is a simulated urban benchmark where
+            pedestrians and vehicles carry on during inference, so an action that was safe when observed
+            can be unsafe by the time it runs. Agents finish most tasks and almost never finish them
+            safely.
+          </p>
+          <dl class="stats">
+            <div><dt>VLMs evaluated</dt><dd>8</dd></div>
+            <div><dt>task completion in real time</dt><dd>94.1%</dd></div>
+            <div><dt>collisions against matched static runs</dt><dd>12.3×</dd></div>
+            <div><dt>of hardest-setting episodes with no safety event</dt><dd>0.7%</dd></div>
+          </dl>
+          <p class="mine">
+            <span class="mine-label">My part</span>
+            Built the traffic-light and pedestrian-crossing logic with lane-aware conflict vehicles, and
+            kept the rendered signals in sync with the runtime checks that flag violations. Added
+            collision reporting, violation deduplication and end-to-end regression tests, then completed
+            144 Qwen rollouts across 4 experiment suites and 5 maps.
+          </p>
+          <p class="links">
+            <a class="arrow-link" href="https://arxiv.org/abs/2610.09294">Paper on arXiv <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ PROJECTS ============================ -->
+    <section class="sec" id="projects">
+      <header class="sec-head">
+        <span class="no">§ 2</span>
+        <h2>Projects</h2>
+      </header>
+      <div class="sec-body">
+
+        <article class="paper">
+          <p class="meta">Jul – Oct 2026</p>
+          <h3>Agentic RAG Diagnostics &amp; Optimization Platform</h3>
+          <p>
+            A hybrid RAG system with a diagnostics agent on top. The agent inspects each trace,
+            classifies what went wrong, and reruns the query under controlled changes that a human
+            approves.
+          </p>
+          <ol class="findings">
+            <li>
+              <strong>Hybrid retrieval with traceable citations.</strong>
+              Dense retrieval, BM25, RRF and reranking, with multi-intent query decomposition, evidence
+              merging and source-grounded answers.
+            </li>
+            <li>
+              <strong>A diagnostics agent in LangGraph.</strong>
+              Trace inspection, supplementary retrieval, failure classification and controlled reruns,
+              with persistent checkpoints and bounded execution.
+            </li>
+            <li>
+              <strong>Benchmarked against preserved baselines.</strong>
+              Retrieval quality, latency and token use, shipped as FastAPI services with tracing,
+              regression tests, timeouts, concurrency controls, Docker and CI.
+            </li>
+          </ol>
+          <p class="tags"><span>LangGraph</span><span>FastAPI</span><span>Qdrant</span><span>PostgreSQL</span><span>BGE-M3</span><span>Docker</span></p>
+        </article>
+
+        <article class="paper">
+          <p class="meta">2026 – present · Paper in preparation</p>
+          <h3>Which conflict-handling strategy should an LLM agent use?</h3>
+          <p>
+            Two agents bargain over a multi-issue design in a parametric environment with an exact
+            efficiency frontier. Each of the five Thomas–Kilmann strategies is written as behavioral
+            rules, and compliance is checked from the agents’ moves rather than assumed from the prompt.
+          </p>
+
+          <dl class="stats">
+            <div><dt>games played</dt><dd>67,240</dd></div>
+            <div><dt>models</dt><dd>4</dd></div>
+            <div><dt>pre-registered hypotheses confirmed</dt><dd>22<span class="of">/26</span></dd></div>
+            <div><dt>total cost</dt><dd>$102</dd></div>
+          </dl>
+
+          <figure class="fig fig-inline" aria-labelledby="fig2-title">
+            <figcaption>
+              <span class="fig-no">Fig. 2</span>
+              <strong class="fig-title" id="fig2-title">What a conflict strategy earns the agent that adopts it</strong>
+              <span class="fig-sub">Change in payoff against the default agent, in points out of 100. One agent adopts the strategy; its partner plays the default.</span>
+            </figcaption>
+
+            <ol class="bars" id="bars">
+              <li><button type="button" class="row pos" style="--v:6.0" data-k="collaborating" aria-pressed="true">
+                <span class="name">Collaborating</span>
+                <span class="track"><span class="bar" aria-hidden="true"></span><span class="val">+6.0</span></span>
+              </button></li>
+              <li><button type="button" class="row pos" style="--v:4.7" data-k="competing" aria-pressed="false">
+                <span class="name">Competing</span>
+                <span class="track"><span class="bar" aria-hidden="true"></span><span class="val">+4.7</span></span>
+              </button></li>
+              <li><button type="button" class="row neg" style="--v:7.2" data-k="accommodating" aria-pressed="false">
+                <span class="name">Accommodating</span>
+                <span class="track"><span class="bar" aria-hidden="true"></span><span class="val">−7.2</span></span>
+              </button></li>
+              <li><button type="button" class="row neg" style="--v:8.1" data-k="compromising" aria-pressed="false">
+                <span class="name">Compromising</span>
+                <span class="track"><span class="bar" aria-hidden="true"></span><span class="val">−8.1</span></span>
+              </button></li>
+              <li><button type="button" class="row neg" style="--v:16.6" data-k="avoiding" aria-pressed="false">
+                <span class="name">Avoiding</span>
+                <span class="track"><span class="bar" aria-hidden="true"></span><span class="val">−16.6</span></span>
+              </button></li>
+            </ol>
+            <div class="axis" aria-hidden="true">
+              <span></span>
+              <span class="track"><span class="ax-l">← earns less</span><span class="ax-0">0</span><span class="ax-r">more →</span></span>
+            </div>
+
+            <p class="readout" id="readout" aria-live="polite"></p>
+          </figure>
+
+          <ol class="findings">
+            <li>
+              <strong>Rules are enacted; style sentences mostly are not.</strong>
+              Telling an agent to “be competitive” changes its words, not its moves.
+            </li>
+            <li>
+              <strong>Collaborating is the one strategy that pays its user without taking from the partner.</strong>
+              Competing pays about as much, out of the partner’s pocket.
+            </li>
+            <li>
+              <strong>Left to choose, the agent takes none of the strategies; made to choose, it takes the ones that lose.</strong>
+              Told what each strategy earned before, it takes the best one.
+            </li>
+          </ol>
+
+          <p class="links">
+            <a class="arrow-link" href="https://github.com/0ozcharles/agent-coordination">Code, configs and results <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================== BACKGROUND =========================== -->
+    <section class="sec" id="background">
+      <header class="sec-head">
+        <span class="no">§ 3</span>
+        <h2>Background</h2>
+      </header>
+      <div class="sec-body bg-grid">
+        <div>
+          <h3 class="sub">Experience</h3>
+          <ul class="timeline">
+            <li>
+              <span class="when">Jul 2026 – now</span>
+              <span class="what"><b>Q-Lab, UC San Diego</b><br>Student researcher · advisor Prof. Lianhui Qin</span>
+            </li>
+            <li>
+              <span class="when">Jun – Aug 2025</span>
+              <span class="what"><b>Neusoft</b><br>Software developer intern · full-stack, Shenyang</span>
+            </li>
+            <li>
+              <span class="when">Jan – Mar 2025</span>
+              <span class="what"><b>Wuxi Banmu Information Technology</b><br>Software developer intern · backend, Wuxi</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Education</h3>
+          <ul class="timeline">
+            <li>
+              <span class="when">2026 – 2028</span>
+              <span class="what"><b>UC San Diego</b><br>M.S. in Computer Science · expected June 2028</span>
+            </li>
+          </ul>
+        </div>
+        <div class="skills">
+          <h3 class="sub">Skills</h3>
+          <ul class="timeline">
+            <li>
+              <span class="when">LLM / Agents</span>
+              <span class="what">LangGraph, RAG, tool calling, hybrid retrieval, reranking, agent evaluation</span>
+            </li>
+            <li>
+              <span class="when">AI / ML</span>
+              <span class="what">PyTorch, TensorFlow/Keras, OpenCV, scikit-learn, NumPy, pandas, vision-language models</span>
+            </li>
+            <li>
+              <span class="when">Languages</span>
+              <span class="what">Python, Java, C, C++, SQL</span>
+            </li>
+            <li>
+              <span class="when">Engineering</span>
+              <span class="what">Unreal Engine 5, Linux, Docker, Git, Pytest, REST APIs, MySQL, Spring Boot, Vue 3</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= CONTACT ============================ -->
+    <section class="sec" id="contact">
+      <header class="sec-head">
+        <span class="no">§ 4</span>
+        <h2>Contact</h2>
+      </header>
+      <div class="sec-body">
+        <p class="contact-lead">
+          I’m glad to hear from people working on agents, benchmarks or evaluation, and I’m open to
+          research collaborations and internships.
+        </p>
+        <p class="contact-mail"><a href="mailto:0zcharles318@gmail.com">0zcharles318@gmail.com</a></p>
+        <p class="links">
+          <a class="txt-link" href="https://github.com/0ozcharles" rel="me">github.com/0ozcharles <span aria-hidden="true">↗</span></a>
+          <a class="txt-link" href="https://www.linkedin.com/in/zhaoxu-zheng-672510369/" rel="me">LinkedIn <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>© 2026 Zhaoxu Zheng · San Diego, California</span>
+      <span>Updated November 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle: starts from the system setting, remembers an explicit choice.
+    (function () {
+      var root = document.documentElement;
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var dark = root.dataset.theme
+          ? root.dataset.theme === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var next = dark ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+
+    // Fig. 2 readout: what each strategy does to the partner and to the pair.
+    (function () {
+      var notes = {
+        collaborating: '<b>Collaborating</b> earns its user +6.0 [3.7, 8.2] and the partner loses nothing. It is the best response to four of six partners.',
+        competing:     '<b>Competing</b> earns its user +4.7 [2.7, 6.6] and takes 11.7 from the partner. Two competing agents lose 37.6.',
+        accommodating: '<b>Accommodating</b> costs its user 7.2 and gives the partner 10.3. Two accommodators are the most efficient pair (+7.5).',
+        compromising:  '<b>Compromising</b> costs its user 8.1. A compromising pair falls 11.0 below the default pair.',
+        avoiding:      '<b>Avoiding</b> costs its user 16.6. An avoiding pair falls 27.4 below the default pair.'
+      };
+      var out = document.getElementById('readout');
+      var rows = [].slice.call(document.querySelectorAll('#bars .row'));
+      function show(row) {
+        rows.forEach(function (r) { r.setAttribute('aria-pressed', r === row ? 'true' : 'false'); });
+        out.innerHTML = notes[row.dataset.k];
+      }
+      rows.forEach(function (row) {
+        row.addEventListener('mouseenter', function () { show(row); });
+        row.addEventListener('focus', function () { show(row); });
+        row.addEventListener('click', function () { show(row); });
+      });
+      show(rows[0]);
+    })();
+  </script>
+</body>
+</html>
