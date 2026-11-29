@@ -137,7 +137,7 @@ h1 em { font-style: italic; }
 }
 .txt-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-/* ---------- Fig. 1 ---------- */
+/* ---------- figures: the glyph grid and the chart ---------- */
 .fig {
   --u: 2.9412%;   /* one payoff point, on a −23 … +11 axis */
   --z: 67.647%;   /* where zero sits on that axis */
@@ -271,7 +271,7 @@ h1 em { font-style: italic; }
 }
 .stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 18px 16px 16px 0; }
 .stats div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
-.stats dd { margin: 0; font: 400 2.15rem/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.stats dd { margin: 0; font: 400 2.15rem/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
 .stats .of { font-size: .58em; color: var(--ink-3); letter-spacing: 0; }
 .stats dt { margin-top: 9px; font: 400 10.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
 
@@ -332,12 +332,97 @@ h1 em { font-style: italic; }
 }
 
 /* ---------- motion ---------- */
+/* Everything here is an enhancement: with reduced motion (or no script) the page is simply still. */
+
+/* hero entrance */
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 .hero-text > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
 .hero-text > :nth-child(2) { animation-delay: .05s; }
 .hero-text > :nth-child(3) { animation-delay: .1s; }
 .hero-text > :nth-child(4) { animation-delay: .15s; }
 .hero .fig { animation: rise .6s .2s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* headline: the last word drops off its hinge */
+.brk { display: inline-block; transform-origin: 3% 80%; animation: hinge 1.15s 1.3s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes hinge { to { transform: rotate(4.5deg); } }
+
+/* the arrow on the main button nods now and then */
+.btn span { display: inline-block; animation: nod 2.6s ease-in-out 2.2s infinite; }
+@keyframes nod { 0%, 55%, 100% { transform: none; } 28% { transform: translateY(3px); } }
+
+/* masthead: reading progress, and the section being read */
+.masthead::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left;
+}
+.nav a { position: relative; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.2, .7, .2, 1);
+}
+.nav a.on { color: var(--ink); }
+.nav a.on::after { transform: scaleX(1); }
+
+/* theme switch: the new theme spreads from the button (clip animated in script) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* blocks rise into place as they scroll into view */
+.motion .sec-head, .motion .sec-intro, .motion .paper > *, .motion .bg-grid > div, .motion #contact .sec-body > * {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.motion .sec-head.in, .motion .sec-intro.in, .motion .paper > .in, .motion .bg-grid > .in, .motion #contact .sec-body > .in {
+  opacity: 1; transform: none;
+}
+
+/* Fig. 2: bars grow out from the zero line when the chart arrives */
+.motion .fig-inline .bar { transform: scaleX(0); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.motion .fig-inline .pos .bar { transform-origin: left; }
+.motion .fig-inline .neg .bar { transform-origin: right; }
+.motion .fig-inline .val { opacity: 0; transition: opacity .4s ease; }
+.motion .fig-inline.in .bar { transform: none; }
+.motion .fig-inline.in .val { opacity: 1; }
+.bars li:nth-child(1) { --d: .25s; } .bars li:nth-child(2) { --d: .33s; } .bars li:nth-child(3) { --d: .41s; }
+.bars li:nth-child(4) { --d: .49s; } .bars li:nth-child(5) { --d: .57s; }
+.fig-inline .bar { transition-delay: var(--d, 0s); }
+.fig-inline .val { transition-delay: calc(var(--d, 0s) + .55s); }
+
+/* paper figures ease in slightly on hover */
+.shot a { overflow: hidden; }
+.shot img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.shot a:hover img { transform: scale(1.02); }
+
+/* Fig. 1: each tile acts out its edit. The resting state is the "after" picture;
+   .play (set in script, or on hover) runs the shape from "before" to "after". */
+.a-rotate  { transform-box: fill-box; transform-origin: center; transform: rotate(90deg); }
+.a-scale   { transform-box: fill-box; transform-origin: 0% 100%; }
+.a-reflect { transform-origin: 24px 24px; }
+.a-insert, .a-replace { transform-box: fill-box; transform-origin: center; }
+.a-remove  { opacity: 0; }
+
+.ops li.play { background: var(--paper-2); }
+.ops li.play .so.sep { stroke: var(--paper-2); }
+.play .mv { animation-duration: 1.05s; animation-timing-function: cubic-bezier(.6, 0, .2, 1); animation-fill-mode: both; }
+.play .a-translate { animation-name: g-translate; }
+.play .a-rotate    { animation-name: g-rotate; }
+.play .a-scale     { animation-name: g-scale; }
+.play .a-reflect   { animation-name: g-reflect; }
+.play .a-dup       { animation-name: g-dup; }
+.play .a-remove    { animation-name: g-remove; }
+.play .a-insert    { animation-name: g-insert; }
+.play .a-replace   { animation-name: g-replace; }
+.play .a-op        { animation: g-op .45s .55s ease-out both; }
+@keyframes g-translate { 0%, 15% { transform: translateX(-24px); } }
+@keyframes g-rotate    { 0%, 15% { transform: rotate(0deg); } }
+@keyframes g-scale     { 0%, 15% { transform: scale(2.3333); } }
+@keyframes g-reflect   { 0%, 15% { transform: scaleX(-1); } }
+@keyframes g-dup       { 0%, 15% { transform: translate(-14px, -11px); } }
+@keyframes g-remove    { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes g-insert    { 0%, 15% { opacity: 0; transform: scale(.4); } }
+@keyframes g-replace   { 0%, 15% { transform: scale(0); } }
+@keyframes g-op        { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

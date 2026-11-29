@@ -19,6 +19,10 @@
       var t = localStorage.getItem('theme');
       if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
     } catch (e) {}
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('motion'); }, 4000);
+    }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +54,7 @@
     <section class="hero">
       <div class="hero-text">
         <p class="eyebrow">M.S. Computer Science · UC San Diego</p>
-        <h1>I build benchmarks that show where LLM agents <em>break</em>.</h1>
+        <h1>I build benchmarks that show where LLM agents <em class="brk">break</em>.</h1>
         <p class="lede">
           I’m <strong>Zhaoxu Zheng</strong>, a master’s student in computer science at UC San Diego and a
           student researcher in Q-Lab, advised by Prof. Lianhui Qin. I work on evaluating LLM agents:
@@ -72,28 +76,28 @@
           <span class="fig-sub">Each case corrupts an Unreal Engine 5 scene with compositions of these operations. The agent gets reference images and no textual hints, and has to recover the scene.</span>
         </figcaption>
 
-        <ul class="ops">
+        <ul class="ops" id="ops">
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(28 11)"/>
-              <path class="op" d="M9 38h29m-5-4 5 4-5 4"/>
+              <g class="mv a-translate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(28 11)"/></g>
+              <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
             </svg>
             <span>translation</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/>
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="rotate(90 21 25) translate(11 15) scale(1.25)"/>
-              <path class="op" d="M31.3 12.7A16 16 0 0 1 35.5 31.8M39.8 29.3 35.5 31.8 34.6 26.9"/>
+              <g class="mv a-rotate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/></g>
+              <path class="op a-op" d="M31.3 12.7A16 16 0 0 1 35.5 31.8M39.8 29.3 35.5 31.8 34.6 26.9"/>
             </svg>
             <span>rotation</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.75)"/>
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 26) scale(.75)"/>
-              <path class="op" d="M34 12 24 22m0-6v6h6"/>
+              <g class="mv a-scale"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 26) scale(.75)"/></g>
+              <path class="op a-op" d="M34 12 24 22m0-6v6h6"/>
             </svg>
             <span>scaling</span>
           </li>
@@ -101,36 +105,37 @@
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 16)"/>
               <path class="op" d="M24 8v32" stroke-dasharray="3 3"/>
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(44 16) scale(-1 1)"/>
+              <g class="mv a-reflect"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(44 16) scale(-1 1)"/></g>
             </svg>
             <span>reflection</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.1)"/>
-              <path class="so sep" d="M0 0h8v8h8v8H0z" transform="translate(22 21) scale(1.1)"/>
+              <g class="mv a-dup"><path class="so sep" d="M0 0h8v8h8v8H0z" transform="translate(22 21) scale(1.1)"/></g>
             </svg>
             <span>duplication</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/>
-              <path class="op" d="M17 17l14 14M31 17 17 31"/>
+              <g class="mv a-remove"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/></g>
+              <path class="op a-op" d="M17 17l14 14M31 17 17 31"/>
             </svg>
             <span>removal</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(9 17) scale(1.375)"/>
-              <path class="op" d="M37 6v12M31 12h12"/>
+              <g class="mv a-insert"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(9 17) scale(1.375)"/></g>
+              <path class="op a-op" d="M37 6v12M31 12h12"/>
             </svg>
             <span>insertion</span>
           </li>
           <li>
             <svg viewBox="0 0 48 48" aria-hidden="true">
               <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
-              <circle class="so" cx="36" cy="19" r="8"/>
-              <path class="op" d="M9 38h29m-5-4 5 4-5 4"/>
+              <g class="mv a-replace"><circle class="so" cx="36" cy="19" r="8"/></g>
+              <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
             </svg>
             <span>replacement</span>
           </li>
@@ -188,7 +193,7 @@
           </p>
         </article>
 
-        <article class="paper">
+        <article class="paper" id="rt-safe">
           <p class="meta">2026 · arXiv:2610.09294 · Submitted to ICLR 2027</p>
           <h3>RT-Safe: Benchmarking Agent Safety in Real-Time Embodied Environment</h3>
           <p class="byline">Tianruo Rose Xu, Jiawei Ren, Yichi Yang, <b>Zhaoxu Zheng</b>, Lianhui Qin</p>
@@ -421,21 +426,36 @@
   </footer>
 
   <script>
-    // Theme toggle: starts from the system setting, remembers an explicit choice.
     (function () {
       var root = document.documentElement;
-      document.getElementById('theme-toggle').addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var motion = root.classList.contains('motion');
+      function each(sel, fn) { [].slice.call(document.querySelectorAll(sel)).forEach(fn); }
+
+      /* ---- Theme toggle: remembers the choice; the new theme spreads out from the button ---- */
+      var toggle = document.getElementById('theme-toggle');
+      toggle.addEventListener('click', function () {
         var dark = root.dataset.theme
           ? root.dataset.theme === 'dark'
           : window.matchMedia('(prefers-color-scheme: dark)').matches;
         var next = dark ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        function apply() {
+          root.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        }
+        if (reduce || !document.startViewTransition) { apply(); return; }
+        var r = toggle.getBoundingClientRect();
+        var x = r.left + r.width / 2, y = r.top + r.height / 2;
+        var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(apply).ready.then(function () {
+          root.animate(
+            { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + far + 'px at ' + x + 'px ' + y + 'px)'] },
+            { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(function () {});
       });
-    })();
 
-    // Fig. 2 readout: what each strategy does to the partner and to the pair.
-    (function () {
+      /* ---- Fig. 2 readout: what each strategy does to the partner and to the pair ---- */
       var notes = {
         collaborating: '<b>Collaborating</b> earns its user +6.0 [3.7, 8.2] and the partner loses nothing. It is the best response to four of six partners.',
         competing:     '<b>Competing</b> earns its user +4.7 [2.7, 6.6] and takes 11.7 from the partner. Two competing agents lose 37.6.',
@@ -455,6 +475,110 @@
         row.addEventListener('click', function () { show(row); });
       });
       show(rows[0]);
+
+      /* ---- Reading progress in the masthead ---- */
+      var mast = document.querySelector('.masthead');
+      function progress() {
+        var h = root.scrollHeight - window.innerHeight;
+        mast.style.setProperty('--p', h > 0 ? Math.min(1, window.scrollY / h).toFixed(4) : 0);
+      }
+      window.addEventListener('scroll', progress, { passive: true });
+      window.addEventListener('resize', progress);
+      progress();
+
+      if (!('IntersectionObserver' in window)) return;
+
+      /* ---- Nav: mark the section being read ---- */
+      var links = {};
+      each('.nav a', function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          for (var id in links) links[id].classList.toggle('on', id === e.target.id);
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      each('.hero, .sec', function (el) { spy.observe(el); });
+
+      if (!motion) return;
+
+      /* ---- Stats count up from zero the first time they are seen ---- */
+      function countUp(dd, delay) {
+        var node = dd.firstChild;
+        if (!node || node.nodeType !== 3) return;
+        var full = node.nodeValue, m = full.match(/[\d,]*\.?\d+/);
+        if (!m) return;
+        var target = parseFloat(m[0].replace(/,/g, ''));
+        var decimals = (m[0].split('.')[1] || '').length;
+        var grouped = m[0].indexOf(',') > -1;
+        var pre = full.slice(0, m.index), post = full.slice(m.index + m[0].length);
+        var duration = 1100, t0 = null, finished = false;
+        function format(v) {
+          var txt = v.toFixed(decimals);
+          if (grouped) txt = txt.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+          return pre + txt + post;
+        }
+        function finish() { finished = true; node.nodeValue = full; }
+        function step(t) {
+          if (finished) return;
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / duration);
+          if (k >= 1) { finish(); return; }
+          node.nodeValue = format(target * (1 - Math.pow(1 - k, 3)));
+          requestAnimationFrame(step);
+        }
+        node.nodeValue = format(0);
+        setTimeout(function () { requestAnimationFrame(step); }, delay);
+        setTimeout(finish, delay + duration + 700);   // lands on the real value even if frames are throttled
+      }
+
+      /* ---- Blocks rise into place as they scroll into view ---- */
+      var reveal = new IntersectionObserver(function (entries) {
+        var n = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target, delay = n++ * 70;
+          el.style.transitionDelay = delay + 'ms';
+          el.classList.add('in');
+          if (el.classList.contains('stats')) {
+            [].slice.call(el.querySelectorAll('dd')).forEach(function (dd) { countUp(dd, delay); });
+          }
+          reveal.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+      each('.sec-head, .sec-intro, .paper > *, .bg-grid > div, #contact .sec-body > *', function (el) { reveal.observe(el); });
+
+      /* ---- Fig. 1: each tile acts out its edit in turn; hovering replays one ---- */
+      var ops = document.getElementById('ops');
+      var tiles = [].slice.call(ops.children), turn = 0, hovering = false, inView = true;
+      function play(li) {
+        li.classList.remove('play');
+        void li.offsetWidth;                 // restart the CSS animations
+        li.classList.add('play');
+        clearTimeout(li._t);
+        li._t = setTimeout(function () { li.classList.remove('play'); }, 1500);
+      }
+      tiles.forEach(function (li) {
+        li.addEventListener('pointerenter', function () { hovering = true; play(li); });
+        li.addEventListener('pointerleave', function () { hovering = false; });
+      });
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(ops);
+      function tick() {
+        if (document.hidden || !inView || hovering) return;
+        play(tiles[turn]);
+        turn = (turn + 1) % tiles.length;
+      }
+      setTimeout(function () { tick(); setInterval(tick, 1700); }, 1500);
+
+      /* ---- The headline's last word swings again when touched ---- */
+      var brk = document.querySelector('.brk');
+      if (brk && brk.animate) brk.addEventListener('pointerenter', function () {
+        brk.animate(
+          [{ transform: 'rotate(4.5deg)' }, { transform: 'rotate(10deg)', offset: .3 }, { transform: 'rotate(2.5deg)', offset: .62 }, { transform: 'rotate(4.5deg)' }],
+          { duration: 900, easing: 'ease-out' }
+        );
+      });
+
+      window.__motion = true;
     })();
   </script>
 </body>
