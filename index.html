@@ -54,13 +54,17 @@
     <section class="hero">
       <div class="hero-text">
         <p class="eyebrow">M.S. Computer Science · UC San Diego</p>
-        <h1>I build benchmarks that show where LLM agents <em class="brk">break</em>.</h1>
+        <h1>Zhaoxu Zheng</h1>
         <p class="lede">
-          I’m <strong>Zhaoxu Zheng</strong>, a master’s student in computer science at UC San Diego and a
-          student researcher in Q-Lab, advised by Prof. Lianhui Qin. I work on evaluating LLM agents:
-          coding agents that edit 3D scenes, embodied agents that have to act safely in real time, and
-          pairs of agents that share a task but want different things.
+          I work on evaluating LLM agents: coding agents that edit 3D scenes, embodied agents that
+          have to act safely in real time, and pairs of agents that share a task but want different
+          things.
         </p>
+        <dl class="facts">
+          <div><dt>Lab</dt><dd>Q-Lab, UC San Diego · advised by Prof. Lianhui Qin</dd></div>
+          <div><dt>Papers</dt><dd><a href="#research">Code4Scene</a> and <a href="#rt-safe">RT-Safe</a>, submitted to ICLR 2027</dd></div>
+          <div><dt>Based in</dt><dd>San Diego, California</dd></div>
+        </dl>
         <ul class="cta">
           <li><a class="btn" href="#research">Read the research <span aria-hidden="true">↓</span></a></li>
           <li><a class="txt-link" href="https://github.com/0ozcharles" rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
@@ -69,81 +73,11 @@
         </ul>
       </div>
 
-      <figure class="fig" aria-labelledby="fig1-title">
-        <figcaption>
-          <span class="fig-no">Fig. 1 · Code4Scene</span>
-          <strong class="fig-title" id="fig1-title">Eight atomic edits, one spatial-reasoning test</strong>
-          <span class="fig-sub">Each case corrupts an Unreal Engine 5 scene with compositions of these operations. The agent gets reference images and no textual hints, and has to recover the scene.</span>
-        </figcaption>
-
-        <ul class="ops" id="ops">
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
-              <g class="mv a-translate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(28 11)"/></g>
-              <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
-            </svg>
-            <span>translation</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/>
-              <g class="mv a-rotate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/></g>
-              <path class="op a-op" d="M31.3 12.7A16 16 0 0 1 35.5 31.8M39.8 29.3 35.5 31.8 34.6 26.9"/>
-            </svg>
-            <span>rotation</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.75)"/>
-              <g class="mv a-scale"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 26) scale(.75)"/></g>
-              <path class="op a-op" d="M34 12 24 22m0-6v6h6"/>
-            </svg>
-            <span>scaling</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 16)"/>
-              <path class="op" d="M24 8v32" stroke-dasharray="3 3"/>
-              <g class="mv a-reflect"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(44 16) scale(-1 1)"/></g>
-            </svg>
-            <span>reflection</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.1)"/>
-              <g class="mv a-dup"><path class="so sep" d="M0 0h8v8h8v8H0z" transform="translate(22 21) scale(1.1)"/></g>
-            </svg>
-            <span>duplication</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/>
-              <g class="mv a-remove"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/></g>
-              <path class="op a-op" d="M17 17l14 14M31 17 17 31"/>
-            </svg>
-            <span>removal</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <g class="mv a-insert"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(9 17) scale(1.375)"/></g>
-              <path class="op a-op" d="M37 6v12M31 12h12"/>
-            </svg>
-            <span>insertion</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
-              <g class="mv a-replace"><circle class="so" cx="36" cy="19" r="8"/></g>
-              <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
-            </svg>
-            <span>replacement</span>
-          </li>
-        </ul>
-
-        <p class="fig-key" aria-hidden="true"><i class="k-gh"></i>before<i class="k-so"></i>after</p>
-        <p class="fig-src">Composed into five task families and 80 cases across 10 UE5 environments. <a href="https://arxiv.org/abs/2609.36777">arXiv:2609.36777</a></p>
-      </figure>
+      <div class="me">
+        <p class="bubble" id="bubble" aria-hidden="true"><span id="say-size"></span><span id="say"></span></p>
+        <canvas id="avatar" width="71" height="137" role="img" tabindex="0"
+                aria-label="Pixel-art character of Zhaoxu: fluffy black hair, black glasses, a grey T-shirt, dark trousers and white trainers. It blinks, and hops when you click it."></canvas>
+      </div>
     </section>
 
     <!-- ============================ RESEARCH ============================ -->
@@ -187,6 +121,78 @@
             families. Designed 80 cases over 10 UE5 environments at three difficulty tiers, and ran
             eight model configurations to produce the scenes that were scored.
           </p>
+          <figure class="fig fig-inline" aria-labelledby="fig1-title">
+            <figcaption>
+              <span class="fig-no">Fig. 1</span>
+              <strong class="fig-title" id="fig1-title">Eight atomic edits, one spatial-reasoning test</strong>
+              <span class="fig-sub">Each case corrupts an Unreal Engine 5 scene with compositions of these operations. The agent gets reference images and no textual hints, and has to recover the scene.</span>
+            </figcaption>
+            <ul class="ops" id="ops">
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
+                  <g class="mv a-translate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(28 11)"/></g>
+                  <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
+                </svg>
+                <span>translation</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/>
+                  <g class="mv a-rotate"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(11 15) scale(1.25)"/></g>
+                  <path class="op a-op" d="M31.3 12.7A16 16 0 0 1 35.5 31.8M39.8 29.3 35.5 31.8 34.6 26.9"/>
+                </svg>
+                <span>rotation</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.75)"/>
+                  <g class="mv a-scale"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 26) scale(.75)"/></g>
+                  <path class="op a-op" d="M34 12 24 22m0-6v6h6"/>
+                </svg>
+                <span>scaling</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 16)"/>
+                  <path class="op" d="M24 8v32" stroke-dasharray="3 3"/>
+                  <g class="mv a-reflect"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(44 16) scale(-1 1)"/></g>
+                </svg>
+                <span>reflection</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="so" d="M0 0h8v8h8v8H0z" transform="translate(8 10) scale(1.1)"/>
+                  <g class="mv a-dup"><path class="so sep" d="M0 0h8v8h8v8H0z" transform="translate(22 21) scale(1.1)"/></g>
+                </svg>
+                <span>duplication</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/>
+                  <g class="mv a-remove"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(13 13) scale(1.375)"/></g>
+                  <path class="op a-op" d="M17 17l14 14M31 17 17 31"/>
+                </svg>
+                <span>removal</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <g class="mv a-insert"><path class="so" d="M0 0h8v8h8v8H0z" transform="translate(9 17) scale(1.375)"/></g>
+                  <path class="op a-op" d="M37 6v12M31 12h12"/>
+                </svg>
+                <span>insertion</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <path class="gh" d="M0 0h8v8h8v8H0z" transform="translate(4 11)"/>
+                  <g class="mv a-replace"><circle class="so" cx="36" cy="19" r="8"/></g>
+                  <path class="op a-op" d="M9 38h29m-5-4 5 4-5 4"/>
+                </svg>
+                <span>replacement</span>
+              </li>
+            </ul>
+            <p class="fig-key" aria-hidden="true"><i class="k-gh"></i>before<i class="k-so"></i>after</p>
+          </figure>
           <p class="links">
             <a class="arrow-link" href="https://arxiv.org/abs/2609.36777">Paper on arXiv <span aria-hidden="true">→</span></a>
             <a class="arrow-link" href="https://simworld.org/code4scene">Project page <span aria-hidden="true">→</span></a>
@@ -569,16 +575,122 @@
       }
       setTimeout(function () { tick(); setInterval(tick, 1700); }, 1500);
 
-      /* ---- The headline's last word swings again when touched ---- */
-      var brk = document.querySelector('.brk');
-      if (brk && brk.animate) brk.addEventListener('pointerenter', function () {
-        brk.animate(
-          [{ transform: 'rotate(4.5deg)' }, { transform: 'rotate(10deg)', offset: .3 }, { transform: 'rotate(2.5deg)', offset: .62 }, { transform: 'rotate(4.5deg)' }],
-          { duration: 900, easing: 'ease-out' }
-        );
-      });
-
       window.__motion = true;
+    })();
+
+    /* ---- The pixel character in the hero. One small PNG (assets/me.png); each frame is that picture
+            with a few parts changed: the head dips to breathe, the eyes close to blink, the whole
+            figure hops. Landmarks below are sprite pixel coordinates. ---- */
+    (function () {
+      var cv = document.getElementById('avatar');
+      if (!cv || !cv.getContext) return;
+      var ctx = cv.getContext('2d'), CW = cv.width, CH = cv.height;
+      var SW = 65, SH = 125, OX = 3, OY = 7;                 // sprite size and where it sits on the canvas
+      var NECK = 61;                                          // last row of the head
+      var EYES = [[19, 27], [39, 48]], EYE_TOP = 40, EYE_BOTTOM = 44;
+      var SKIN = [253, 195, 162], LASH = [21, 18, 18];
+      var root = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var st = { bob: 0, blink: false, happy: false, jump: 0 };
+      var sprite = null;
+
+      function isDark() {
+        return root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      }
+      function draw() {
+        if (!sprite) return;
+        var src = new Uint8ClampedArray(sprite), x, y, i, k;
+        function set(px, py, c) { i = (py * SW + px) * 4; src[i] = c[0]; src[i + 1] = c[1]; src[i + 2] = c[2]; src[i + 3] = 255; }
+        if (st.blink || st.happy) EYES.forEach(function (e) {
+          for (y = EYE_TOP; y <= EYE_BOTTOM; y++) for (x = e[0]; x <= e[1]; x++) set(x, y, SKIN);
+          if (st.happy) {                                     // smiling eyes: an arch
+            for (x = e[0] + 2; x <= e[1] - 2; x++) set(x, EYE_TOP + 1, LASH);
+            set(e[0] + 1, EYE_TOP + 2, LASH); set(e[1] - 1, EYE_TOP + 2, LASH); set(e[0], EYE_TOP + 3, LASH); set(e[1], EYE_TOP + 3, LASH);
+          } else {                                            // a blink: a soft line
+            for (x = e[0] + 1; x <= e[1] - 1; x++) set(x, EYE_TOP + 3, LASH);
+            set(e[0], EYE_TOP + 2, LASH); set(e[1], EYE_TOP + 2, LASH);
+          }
+        });
+        var out = ctx.createImageData(CW, CH), o = out.data;
+        function copy(y0, y1, dy) {                           // copy sprite rows y0..y1 onto the canvas, shifted by dy
+          for (var yy = y0; yy <= y1; yy++) for (var xx = 0; xx < SW; xx++) {
+            var a = (yy * SW + xx) * 4; if (!src[a + 3]) continue;
+            var ty = yy + OY + dy - st.jump, b; if (ty < 0 || ty >= CH) continue;
+            b = (ty * CW + xx + OX) * 4; o[b] = src[a]; o[b + 1] = src[a + 1]; o[b + 2] = src[a + 2]; o[b + 3] = 255;
+          }
+        }
+        copy(NECK + 1, SH - 1, 0);                            // body first,
+        copy(0, NECK, st.bob);                                // then the head, which can dip one pixel over the collar
+        var dark = isDark(), rim = [230, 225, 214], sh = dark ? [236, 232, 223, 40] : [26, 25, 23, 34];
+        if (dark) {                                           // dark pages: a light rim keeps the black hair readable
+          var solid = new Uint8Array(CW * CH);
+          for (k = 0; k < CW * CH; k++) solid[k] = o[k * 4 + 3] ? 1 : 0;
+          for (y = 0; y < CH; y++) for (x = 0; x < CW; x++) {
+            k = y * CW + x; if (solid[k]) continue;
+            if ((x > 0 && solid[k - 1]) || (x < CW - 1 && solid[k + 1]) || (y > 0 && solid[k - CW]) || (y < CH - 1 && solid[k + CW])) {
+              o[k * 4] = rim[0]; o[k * 4 + 1] = rim[1]; o[k * 4 + 2] = rim[2]; o[k * 4 + 3] = 255;
+            }
+          }
+        }
+        var grow = st.jump ? 4 : 0;                           // ground shadow, smaller while in the air
+        [[18 + grow, 53 - grow, CH - 5], [22 + grow, 49 - grow, CH - 4], [22 + grow, 49 - grow, CH - 6]].forEach(function (r) {
+          for (x = r[0]; x <= r[1]; x++) { k = (r[2] * CW + x) * 4; if (!o[k + 3]) { o[k] = sh[0]; o[k + 1] = sh[1]; o[k + 2] = sh[2]; o[k + 3] = sh[3]; } }
+        });
+        ctx.putImageData(out, 0, 0);
+      }
+
+      var img = new Image();
+      img.onload = function () {
+        var t = document.createElement('canvas'); t.width = SW; t.height = SH;
+        var c = t.getContext('2d'); c.drawImage(img, 0, 0);
+        sprite = c.getImageData(0, 0, SW, SH).data;
+        draw(); start();
+      };
+      img.src = 'assets/me.png';
+      new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+
+      /* speech bubble */
+      var bubble = document.getElementById('bubble'), say = document.getElementById('say');
+      var size = document.getElementById('say-size');   // invisible full line, so the bubble has its final width while typing
+      var LINES = ['hi, I’m Zhaoxu!', 'I benchmark LLM agents', '…to see where they break', 'thanks for stopping by'];
+      var line = 0, typing = null, hide = null;
+      function speak(text) {
+        clearInterval(typing); clearTimeout(hide);
+        size.textContent = text;
+        bubble.classList.add('on');
+        if (reduce) { say.textContent = text; return; }
+        var i = 0; say.textContent = '';
+        typing = setInterval(function () {
+          say.textContent = text.slice(0, ++i);
+          if (i >= text.length) { clearInterval(typing); hide = setTimeout(function () { bubble.classList.remove('on'); }, 3200); }
+        }, 38);
+      }
+      function next() { speak(LINES[line]); line = (line + 1) % LINES.length; }
+
+      function start() {
+        if (reduce) { speak(LINES[0]); cv.addEventListener('click', next); return; }
+        var t = 0, happyUntil = 0, hop = [], blinkAt = 24, inView = true;
+        setInterval(function () {
+          if (document.hidden || !inView) return;
+          t++;
+          var dirty = false;
+          if (t % 7 === 0) { st.bob ^= 1; dirty = true; }
+          if (st.blink) { st.blink = false; dirty = true; }
+          else if (t >= blinkAt) { st.blink = true; blinkAt = t + 26 + Math.floor(Math.random() * 34); dirty = true; }
+          var happy = t < happyUntil;
+          if (happy !== st.happy) { st.happy = happy; dirty = true; }
+          if (hop.length) { st.jump = hop.shift(); dirty = true; }
+          if (t % 150 === 130) { happyUntil = t + 14; next(); }     // every so often, say something
+          if (dirty) draw();
+        }, 90);
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }).observe(cv);
+        cv.addEventListener('pointerenter', function () { if (!hop.length) hop = [1, 2, 1, 0]; });
+        function greet() { hop = [2, 4, 5, 4, 2, 0]; happyUntil = t + 16; next(); }
+        cv.addEventListener('click', greet);
+        cv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); greet(); } });
+        setTimeout(function () { happyUntil = t + 14; next(); }, 1300);
+      }
     })();
   </script>
 </body>
